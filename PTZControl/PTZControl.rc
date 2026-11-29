@@ -190,54 +190,60 @@ BEGIN
     PUSHBUTTON      "C&3",IDC_BT_WEBCAM3,134,35,16,14,WS_GROUP | NOT WS_TABSTOP
 END
 
-IDD_SETTINGS DIALOGEX 0, 0, 433, 224
+IDD_SETTINGS DIALOGEX 0, 0, 433, 263
 STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "PTZControl Settings"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
+    ICON            IDR_MAINFRAME,IDC_STATIC,14,11,18,16
+    LTEXT           "PTZControl – Camera controller for Logitech PTZ Pro, PTZ Pro 2, Rally Plus, Group and other models",IDC_ST_TITLE,57,8,366,8,SS_NOPREFIX
+    LTEXT           "Version %1",IDC_ST_VERSION,57,18,366,8,SS_NOPREFIX
+    LTEXT           "Copyright © 2026 Martin Richter (xMRi-Software)",IDC_ST_COPYRIGHT,58,28,366,8
+    LTEXT           "Detected cameras:",IDC_STATIC,7,46,73,8
+    EDITTEXT        IDC_ED_CAMERA,99,44,318,12,ES_AUTOHSCROLL | ES_READONLY | NOT WS_TABSTOP
+    CONTROL         "",IDC_STATIC,"Static",SS_ETCHEDHORZ,0,62,432,1
     CONTROL         "Use Logitech Camera Motion Control",IDC_CH_LOGITECHCONTROL,
-                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,24,313,12
-    LTEXT           "Motor Interval:",IDC_STATIC,17,42,65,8
-    EDITTEXT        IDC_ED_MOTORTIME,91,40,40,12,ES_AUTOHSCROLL | ES_NUMBER
-    LTEXT           "msec (Default=70msec)",IDC_STATIC,142,42,100,8
-    LTEXT           "Tooltip for Position &1:",IDC_STATIC,7,70,80,8
-    EDITTEXT        IDC_ED_TOOLTIP_1_1,92,68,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_2_1,206,69,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_3_1,321,69,100,12,ES_AUTOHSCROLL
-    LTEXT           "Tooltip for Position &2:",IDC_STATIC,7,86,80,8
-    EDITTEXT        IDC_ED_TOOLTIP_1_2,92,84,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_2_2,206,85,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_3_2,321,85,100,12,ES_AUTOHSCROLL
-    LTEXT           "Tooltip for Position &3:",IDC_STATIC,7,102,80,8
-    EDITTEXT        IDC_ED_TOOLTIP_1_3,92,100,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_2_3,206,101,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_3_3,321,101,100,12,ES_AUTOHSCROLL
-    LTEXT           "Tooltip for Position &4:",IDC_STATIC,7,118,80,8
-    EDITTEXT        IDC_ED_TOOLTIP_1_4,92,116,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_2_4,206,117,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_3_4,321,117,100,12,ES_AUTOHSCROLL
-    LTEXT           "Tooltip for Position &5:",IDC_STATIC,7,134,80,8
-    EDITTEXT        IDC_ED_TOOLTIP_1_5,92,132,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_2_5,206,133,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_3_5,321,133,100,12,ES_AUTOHSCROLL
-    LTEXT           "Tooltip for Position &6:",IDC_STATIC,7,150,80,8
-    EDITTEXT        IDC_ED_TOOLTIP_1_6,92,148,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_2_6,206,149,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_3_6,321,149,100,12,ES_AUTOHSCROLL
-    LTEXT           "Tooltip for Position &7:",IDC_STATIC,7,166,80,8
-    EDITTEXT        IDC_ED_TOOLTIP_1_7,92,164,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_2_7,206,165,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_3_7,321,165,100,12,ES_AUTOHSCROLL
-    LTEXT           "Tooltip for Position &8:",IDC_STATIC,7,182,80,8
-    EDITTEXT        IDC_ED_TOOLTIP_1_8,92,180,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_2_8,206,181,100,12,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ED_TOOLTIP_3_8,321,181,100,12,ES_AUTOHSCROLL
-    DEFPUSHBUTTON   "OK",IDOK,158,203,50,14
-    PUSHBUTTON      "Cancel",IDCANCEL,224,203,50,14
-    EDITTEXT        IDC_ED_CAMERA,6,7,318,12,ES_AUTOHSCROLL | ES_READONLY | NOT WS_TABSTOP
-    GROUPBOX        "Camera 1",IDC_STATIC,86,58,111,140
-    GROUPBOX        "Camera 2",IDC_STATIC,201,58,111,140
-    GROUPBOX        "Camera 3",IDC_STATIC,317,57,111,140
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,68,313,12
+    LTEXT           "Motor Interval:",IDC_STATIC,17,86,65,8
+    EDITTEXT        IDC_ED_MOTORTIME,91,84,40,12,ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "msec (Default=70msec)",IDC_STATIC,142,86,100,8
+    LTEXT           "Tooltip for Position &1:",IDC_STATIC,7,114,80,8
+    EDITTEXT        IDC_ED_TOOLTIP_1_1,92,112,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_2_1,206,113,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_3_1,321,113,100,12,ES_AUTOHSCROLL
+    LTEXT           "Tooltip for Position &2:",IDC_STATIC,7,130,80,8
+    EDITTEXT        IDC_ED_TOOLTIP_1_2,92,128,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_2_2,206,129,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_3_2,321,129,100,12,ES_AUTOHSCROLL
+    LTEXT           "Tooltip for Position &3:",IDC_STATIC,7,146,80,8
+    EDITTEXT        IDC_ED_TOOLTIP_1_3,92,144,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_2_3,206,145,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_3_3,321,145,100,12,ES_AUTOHSCROLL
+    LTEXT           "Tooltip for Position &4:",IDC_STATIC,7,162,80,8
+    EDITTEXT        IDC_ED_TOOLTIP_1_4,92,160,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_2_4,206,161,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_3_4,321,161,100,12,ES_AUTOHSCROLL
+    LTEXT           "Tooltip for Position &5:",IDC_STATIC,7,178,80,8
+    EDITTEXT        IDC_ED_TOOLTIP_1_5,92,176,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_2_5,206,177,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_3_5,321,177,100,12,ES_AUTOHSCROLL
+    LTEXT           "Tooltip for Position &6:",IDC_STATIC,7,194,80,8
+    EDITTEXT        IDC_ED_TOOLTIP_1_6,92,192,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_2_6,206,193,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_3_6,321,193,100,12,ES_AUTOHSCROLL
+    LTEXT           "Tooltip for Position &7:",IDC_STATIC,7,210,80,8
+    EDITTEXT        IDC_ED_TOOLTIP_1_7,92,208,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_2_7,206,209,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_3_7,321,209,100,12,ES_AUTOHSCROLL
+    LTEXT           "Tooltip for Position &8:",IDC_STATIC,7,226,80,8
+    EDITTEXT        IDC_ED_TOOLTIP_1_8,92,224,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_2_8,206,225,100,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ED_TOOLTIP_3_8,321,225,100,12,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK",IDOK,158,243,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,224,243,50,14
+    GROUPBOX        "Camera 1",IDC_STATIC,86,102,111,140
+    GROUPBOX        "Camera 2",IDC_STATIC,201,102,111,140
+    GROUPBOX        "Camera 3",IDC_STATIC,317,101,111,140
 END
 
 
@@ -247,8 +253,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 4,0,0,47
- PRODUCTVERSION 4,0,0,47
+ FILEVERSION 4,0,1,48
+ PRODUCTVERSION 4,0,1,48
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -265,12 +271,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "MRi - Software Development"
             VALUE "FileDescription", "PTZControl - Controler for a Logitech PTZ Pro, PTZ Pro 2, Rally Plus, Logi Group cameras and others"
-            VALUE "FileVersion", "4.0.0.47"
+            VALUE "FileVersion", "4.0.1.48"
             VALUE "InternalName", "PTZControl.exe"
-            VALUE "LegalCopyright", "(c) Martin Richter - Gelnhausen - Germany"
+            VALUE "LegalCopyright", "Copyright © 2026 Martin Richter (xMRi-Software)"
             VALUE "OriginalFilename", "PTZControl.exe"
             VALUE "ProductName", "PTZ-Control for Logitech PTZ cameras"
-            VALUE "ProductVersion", "4.0.0.47"
+            VALUE "ProductVersion", "4.0.1.48"
         END
     END
     BLOCK "VarFileInfo"
@@ -301,9 +307,8 @@ BEGIN
     IDD_SETTINGS, DIALOG
     BEGIN
         LEFTMARGIN, 7
-        RIGHTMARGIN, 379
-        TOPMARGIN, 7
-        BOTTOMMARGIN, 217
+        TOPMARGIN, 11
+        BOTTOMMARGIN, 256
     END
 END
 #endif    // APSTUDIO_INVOKED
@@ -321,7 +326,55 @@ END
 
 IDD_SETTINGS AFX_DIALOG_LAYOUT
 BEGIN
-    0
+    0,
+    0, 0, 0, 0,
+    0, 100, 0, 0,
+    0, 100, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0
 END
 
 #endif    // English (United States) resources

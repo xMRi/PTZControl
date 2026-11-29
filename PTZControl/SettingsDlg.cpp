@@ -101,15 +101,34 @@ BOOL CSettingsDlg::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
 
+	// Set the text to be bold
+	LOGFONT logfont;
+	GetFont()->GetObject(sizeof(LOGFONT),&logfont);
+	logfont.lfWeight = FW_BOLD;
+	if (m_fontBold.CreateFontIndirect(&logfont))
+	{
+		// Set bold font
+		static const UINT uiBoldCtrls[] = 
+		{
+			IDC_ST_TITLE, IDC_ST_VERSION, IDC_ST_COPYRIGHT, 0
+		};
+		for (int i=0; uiBoldCtrls[i]; ++i)
+		{
+			CWnd *pWnd = GetDlgItem(uiBoldCtrls[i]);
+			if (pWnd)
+				pWnd->SetFont(&m_fontBold);
+		}
+	}
+
+	// Programmversion und Copyright laden und anzeigen
 	CFileVersionInfo fvi;
 	fvi.GetFileVersionInfo();
-	CString strAppVersion;
-	strAppVersion.Format(_T("%d.%d.%d"), HIWORD(fvi.dwFileVersionMS),LOWORD(fvi.dwFileVersionMS),HIWORD(fvi.dwFileVersionLS));
 
-	CString strText;
-	GetWindowText(strText);
-	strText += strAppVersion;
-	SetWindowText(strText);
+	CString strVersion, strMask;
+	GetDlgItemText(IDC_ST_VERSION,strMask);
+	strVersion.FormatMessage(strMask,fvi.GetFileVersion().GetString());
+	SetDlgItemText(IDC_ST_VERSION,strVersion);
+	SetDlgItemText(IDC_ST_COPYRIGHT,fvi.GetLegalCopyright());
 
 	OnChLogitechcontrol();
 

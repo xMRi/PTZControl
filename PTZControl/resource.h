@@ -62,6 +62,9 @@
 #define IDC_ED_TOOLTIP_3_6              1025
 #define IDC_ED_TOOLTIP_3_7              1026
 #define IDC_ED_TOOLTIP_3_8              1027
+#define IDC_ST_VERSION                  1028
+#define IDC_ST_COPYRIGHT                1029
+#define IDC_ST_TITLE                    1030
 #define DC_BT_SETTINGS                  32791
 
 // Next default values for new objects
@@ -70,7 +73,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        135
 #define _APS_NEXT_COMMAND_VALUE         32799
-#define _APS_NEXT_CONTROL_VALUE         1012
+#define _APS_NEXT_CONTROL_VALUE         1031
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

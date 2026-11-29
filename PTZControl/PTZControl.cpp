@@ -60,7 +60,7 @@ public:
 	bool	m_bShowDevices;		// SHow message box with devicenames on open.
 
 	// Command line options that allow controlling the cameras.
-	int		m_iNumCamera{ 0 };		// If no camera is defined we use camer 0
+	int		m_iNumCamera{ 0 };		// If no camera is defined we use camera 0
 	int		m_iZoom{ 0 };			// Zoom 1 (Zoom in), -1 (zoom out)
 	int		m_iRestorePreset{ -1 };	// Restore to memory position 0-7
 	int		m_iStorePreset{ -1 };	// Store to memory position 0-7
@@ -182,8 +182,8 @@ void CPTZControlCommandLineInfo::ParseParam(const char* pszParam,BOOL bFlag,BOOL
 			{
 				m_iZoom = 1;
 			}
-			else if (_stricmp(pszParam, "_in")==0 ||
-					 _stricmp(pszParam, "+")==0)
+			else if (_stricmp(pszParam, "_out")==0 ||
+					 _stricmp(pszParam, "-")==0)
 			{
 				m_iZoom = -1;
 			}

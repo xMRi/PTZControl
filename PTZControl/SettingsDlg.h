@@ -36,6 +36,8 @@ public:
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_SETTINGS };
 #endif
+	CFont	m_fontBold;
+
 public:
 	CString m_strCameraName;
 	CString m_strTooltip[CPTZControlDlg::NUM_MAX_WEBCAMS][CWebcamController::NUM_PRESETS];
